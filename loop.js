@@ -13,8 +13,8 @@
     perspective:{k:'パースペクティブ', w:['projection','viewpoint','framing','perception','visualization']}
   };
 
-  // --- 単語パネルを生成し、ヒーロー（と About パネル）の直後に挿入 ---
-  var hero = deck.querySelector('#about') || deck.querySelector('.panel.hero') || deck.children[0];
+  // --- 単語パネルを生成し、ヒーローの直後に挿入 ---
+  var hero = deck.querySelector('.panel.hero') || deck.children[0];
   var after = hero.nextSibling;
   WORDS.forEach(function (w) {
     var d = DATA[w]; if (!d) return;

@@ -144,8 +144,7 @@ body.translit .contact-lead, body.translit .copyright, body.translit .word-ex-no
 body.translit .hero-title, body.translit .hero-title a, body.translit .logo,
 body.translit .hero-domain, body.translit .hero-row a,
 body.translit .word-title, body.translit .word-reading, body.translit .word-desc, body.translit .word-list li,
-body.translit .legal h1, body.translit .legal h2, body.translit .legal p, body.translit .legal li,
-body.translit .about-title, body.translit .about-text, body.translit .about-links a {
+body.translit .legal h1, body.translit .legal h2, body.translit .legal p, body.translit .legal li {
   font-family: var(--script-font), "Noto Sans Egyptian Hieroglyphs", serif; font-weight: 400; font-synthesis: none; }
 .lang-search { display: block; margin: 0 auto 12px; padding: 8px 14px; width: min(70vw, 260px); border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.95rem; color: var(--ink); text-align: center; outline: none; }
 .lang-search:focus { border-color: var(--accent); }
@@ -320,16 +319,6 @@ html[dir="rtl"] .mini-footer .footer-links { clip-path: inset(-1em 0 -1em -1em);
 .legal-date { color: var(--muted) !important; margin-top: 40px; font-size: 0.9rem !important; }
 .back-link { display: inline-block; margin-top: 28px; text-decoration: none !important; font-weight: 700; }
 
-/* ===== About panel (homepage, right after the hero) ===== */
-.about .wrap { max-width: 40rem; }
-.about-title { font-size: clamp(1.4rem, 3.2vw, 2rem); font-weight: 900; line-height: 1.35; margin-bottom: 16px; }
-.about-text { color: #333; font-size: 1rem; line-height: 2; }
-.about-links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 22px; }
-.about-links a { color: var(--accent); font-size: 0.95rem; transition: color 0.2s; }
-.about-links a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
-.about-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.about-title:lang(ja), .about-text:lang(ja) { word-break: keep-all; overflow-wrap: break-word; }
-@supports (word-break: auto-phrase) { .about-title:lang(ja), .about-text:lang(ja) { word-break: auto-phrase; } }
 
 /* ===== Topic pages (/modeling/ /simulation/ /perspective/ /rhino/ and /en/...) ===== */
 .topic .crumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
@@ -371,7 +360,6 @@ html[dir="rtl"] .mini-footer .footer-links { clip-path: inset(-1em 0 -1em -1em);
   .site-header { padding: 12px 18px; }
   .logo-mark img { height: 24px; }
   .hero .wrap { gap: 16px; }
-  .about-links { flex-direction: column; gap: 6px; }
 }
 /* Phones / touch: footer links get a tap height of at least 24px, and wrapped rows a gap */
 @media (pointer: coarse), (max-width: 640px) {
