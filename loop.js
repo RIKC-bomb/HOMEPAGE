@@ -67,13 +67,6 @@
       // links must work. They are kept out of the Tab order, though (aria-hidden content must not take keyboard focus).
       untab(c);
       clones.push(c);
-      // Only the copy of the contact panel is fully inert: no second contact form to type into or send.
-      // Its controls are also disabled, so the copied form can never take focus or submit even where inert is unsupported.
-      if (c.querySelector('form')) {
-        c.setAttribute('inert', '');
-        var ctl = c.querySelectorAll('form input, form textarea, form select, form button');
-        for (var k = 0; k < ctl.length; k++) ctl[k].disabled = true;
-      }
       frag.appendChild(c);
     });
     return frag;
@@ -141,7 +134,7 @@
 
   pos = setW();
   try { var _st = sessionStorage.getItem('deckPos'); if (_st !== null) pos = setW() + (parseFloat(_st) || 0) * window.innerWidth; } catch (e) {}
-  // A link from another page to a panel (/#contact from the topic pages) opens the deck at that panel
+  // A link to a panel (/#contact) opens the deck at that panel
   try { var _h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
         var _hp = _h && _h.closest ? _h.closest('.panel') : null;
         if (_hp && _hp.parentNode === track) pos = _hp.offsetLeft; } catch (e) {}
@@ -152,19 +145,13 @@
     if (tp && tp.parentNode === track) goTo(tp);
   });
 
-  // 入力欄（お問い合わせフォーム）からのイベントでは巻物を動かさない：入力・矢印キー・文字選択・欄内スクロールはその欄のもの
+  // 入力欄からのイベントでは巻物を動かさない：入力・矢印キー・文字選択はその欄のもの
   function inField(t) {
     return !!(t && t.closest && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'));
-  }
-  // 中身がはみ出してスクロールできるテキスト欄の上では、ホイールはその欄をスクロールする
-  function scrollsInside(t) {
-    var a = t && t.closest ? t.closest('textarea') : null;
-    return !!(a && a.scrollHeight > a.clientHeight + 1);
   }
 
   // ホイール／トラックパッド（縦・横どちらも横移動に）＝速度へインパルス
   deck.addEventListener('wheel', function (e) {
-    if (scrollsInside(e.target)) return;
     var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     mode = 'free'; vel += d * WHEEL_GAIN; e.preventDefault(); start();
   }, { passive: false });
@@ -207,7 +194,6 @@
   window.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (inField(e.target) || (e.target && e.target.isContentEditable)) return;
-    if (e.target && e.target.closest && e.target.closest('form')) return;   // any control of the contact form (Send, Copy, …)
     var dir = 0;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') dir = 1;
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') dir = -1;

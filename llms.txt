@@ -23,8 +23,8 @@ The website is in Japanese (https://bomb.co.jp/) and English (https://bomb.co.jp
 
 ## Contact
 
-- [Contact form (Japanese)](https://bomb.co.jp/#contact): the form on the homepage.
-- [Contact form (English)](https://bomb.co.jp/en/#contact): the same form in English.
+- [Contact (Japanese)](https://bomb.co.jp/#contact): the email address on the homepage.
+- [Contact (English)](https://bomb.co.jp/en/#contact): the same in English.
 
 ## What bomb does not claim
 
