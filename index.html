@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>bomb｜合同会社bomb</title>
-  <meta name="description" content="bombは、ランドスケープに特化したスタジオ。modeling / simulation / perspective ── 地形をつくり、環境を計算し、景観の見え方を設計する。モデリングは主に Rhinoceros、処理は Python。今後 Rhino スクリプトも公開予定。東京・南青山。" />
+  <title>合同会社bomb｜ランドスケープの3Dモデリング・シミュレーション・パース（東京・南青山）</title>
+  <meta name="description" content="bomb（合同会社bomb）は東京・南青山のランドスケープ専門スタジオです。Rhinoceros と Python で地形や景観を3Dモデリングし、日照・見え方・水の流れをシミュレーションし、パースで景観の見え方を描きます。Rhino 用プラグインも開発しています。" />
   <meta name="keywords" content="bomb, ランドスケープ, landscape, Rhinoceros, Rhino, ライノセラス, RhinoScript, RhinoPython, Python, rhino3dm, スクリプト, 3DCG, モデリング, シミュレーション, 景観設計, 南青山, 東京" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#1a499e" />
@@ -16,29 +16,26 @@
   <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png?v=3" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
-  <meta property="og:title" content="bomb｜合同会社bomb" />
+  <meta property="og:title" content="合同会社bomb｜ランドスケープの3Dモデリング・シミュレーション・パース（東京・南青山）" />
   <meta property="og:site_name" content="bomb" />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ja_JP" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:url" content="https://bomb.co.jp/" />
-  <meta property="og:description" content="ランドスケープに特化したスタジオ、bomb。" />
-  <meta property="og:image" content="https://bomb.co.jp/og.svg" />
+  <meta property="og:description" content="bomb（合同会社bomb）は東京・南青山のランドスケープ専門スタジオです。Rhinoceros と Python で地形や景観を3Dモデリングし、日照・見え方・水の流れをシミュレーションし、パースで景観の見え方を描きます。Rhino 用プラグインも開発しています。" />
+  <meta property="og:image" content="https://bomb.co.jp/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="bomb — landscape: modeling / simulation / perspective" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="bomb｜合同会社bomb" />
-  <meta name="twitter:description" content="ランドスケープに特化したスタジオ、bomb。" />
-  <meta name="twitter:image" content="https://bomb.co.jp/og.svg" />
+  <meta name="twitter:title" content="合同会社bomb｜ランドスケープの3Dモデリング・シミュレーション・パース（東京・南青山）" />
+  <meta name="twitter:description" content="bomb（合同会社bomb）は東京・南青山のランドスケープ専門スタジオです。Rhinoceros と Python で地形や景観を3Dモデリングし、日照・見え方・水の流れをシミュレーションし、パースで景観の見え方を描きます。Rhino 用プラグインも開発しています。" />
+  <meta name="twitter:image" content="https://bomb.co.jp/og.png" />
 
-  <!-- 言語自動振り分け（ブラウザ言語ベース・手動選択を優先） -->
+  <!-- Language routing: only a language the visitor chose (saved) moves them; never the browser language, so crawlers stay here -->
   <script>
     (function () {
-      try {
-        var saved = localStorage.getItem('lang');
-        if (saved === 'en') { location.replace('en/'); }
-        else if (!saved && !(navigator.language || '').toLowerCase().startsWith('ja')) {
-          location.replace('en/');
-        }
-      } catch (e) {}
+      try { if (localStorage.getItem('lang') === 'en') { location.replace('en/'); } } catch (e) {}
     })();
   </script>
 
@@ -56,20 +53,31 @@
     gtag('config', 'G-VSG4890EV9');
   </script>
 
-  <link rel="stylesheet" href="style.css?v=20261204a" />
+  <link rel="stylesheet" href="style.css?v=20261204b" />
 
-  <!-- 構造化データ（Organization） -->
+  <!-- 構造化データ（Organization + WebSite） -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
+    "@graph": [
+  {
     "@type": "Organization",
+    "@id": "https://bomb.co.jp/#organization",
     "name": "合同会社bomb",
     "alternateName": "bomb LLC",
     "identifier": { "@type": "PropertyValue", "propertyID": "法人番号 (Corporate Number, Japan)", "value": "6010403037764" },
     "url": "https://bomb.co.jp/",
-    "logo": "https://bomb.co.jp/favicon.svg",
-    "image": "https://bomb.co.jp/og.svg",
-    "description": "ランドスケープに特化したスタジオ。",
+    "logo": "https://bomb.co.jp/logo-1024.png",
+    "image": "https://bomb.co.jp/og.png",
+    "description": "bomb（合同会社bomb）は東京・南青山のランドスケープ専門スタジオです。Rhinoceros と Python で地形や景観を3Dモデリングし、日照・見え方・水の流れをシミュレーションし、パースで景観の見え方を描きます。Rhino 用プラグインも開発しています。",
+    "knowsAbout": [
+      "ランドスケープ・アーキテクチャ", "Landscape architecture",
+      "ランドスケープの3Dモデリング", "Landscape 3D modeling",
+      "環境シミュレーション", "Environmental simulation",
+      "景観パース", "Landscape visualization",
+      "建築パース", "Architectural rendering",
+      "Rhinoceros 3D", "Python"
+    ],
     "foundingDate": "2026-04-01",
     "founder": { "@type": "Person", "name": "佐藤陸" },
     "address": {
@@ -82,8 +90,20 @@
     },
     "contactPoint": {
       "@type": "ContactPoint",
-      "contactType": "customer support"
+      "contactType": "customer support",
+      "url": "https://bomb.co.jp/#contact"
     }
+  },
+  {
+    "@type": "WebSite",
+    "@id": "https://bomb.co.jp/#website",
+    "name": "bomb",
+    "alternateName": "合同会社bomb",
+    "url": "https://bomb.co.jp/",
+    "inLanguage": "ja",
+    "publisher": { "@id": "https://bomb.co.jp/#organization" }
+  }
+    ]
   }
   </script>
 </head>
@@ -92,6 +112,7 @@
     <a href="#top" class="logo-mark" aria-label="bomb"><img src="LOGO.svg" alt="bomb" /></a>
     <nav class="nav">
       <a href="#contact">Contact</a>
+      <span class="lang-alt"><a href="/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a><span class="lang-sep" aria-hidden="true">/</span><a href="/en/" hreflang="en" lang="en" data-lang="en">English</a></span>
     </nav>
   </header>
 
@@ -173,14 +194,9 @@
     document.getElementById('year').textContent = new Date().getFullYear();
     (function () { var m = atob('Y29udGFjdA==') + '@' + atob('Ym9tYi5jby5qcA==');
       document.querySelectorAll('[data-mail]').forEach(function (el) { if (el.tagName === 'A') { el.setAttribute('href', 'mailto:' + m); } el.textContent = m; }); })();
-    document.querySelectorAll('[data-lang]').forEach(function (a) {
-      a.addEventListener('click', function () {
-        try { localStorage.setItem('lang', this.getAttribute('data-lang')); } catch (e) {}
-      });
-    });
   </script>
   <script src="loop.js?v=20261204a"></script>
   <script src="contact.js?v=20261204a"></script>
-  <script src="i18n.js?v=20261204a"></script>
+  <script src="i18n.js?v=20261204b"></script>
 </body>
 </html>

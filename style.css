@@ -46,6 +46,10 @@ a { color: inherit; text-decoration: none; }
 .nav { display: flex; gap: clamp(16px, 3vw, 36px); align-items: center; }
 .nav a { font-size: 0.9rem; font-weight: 600; color: var(--muted); transition: color 0.2s; }
 .nav a:hover { color: var(--ink); }
+/* 日本語 / English: static links (crawlers see them too); the current language is darker */
+.lang-alt { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lang-alt .lang-sep { color: var(--muted); opacity: 0.5; font-size: 0.85rem; }
+.nav .lang-alt a[aria-current] { color: var(--ink); }
 
 /* ===== ボタン ===== */
 .btn {
@@ -226,6 +230,9 @@ body.translit .cf-msg, body.translit .cf-copy, body.translit .contact-alt span {
 /* ===== お問い合わせ ===== */
 .contact { text-align: center; }
 .contact-lead { color: var(--muted); max-width: 30em; margin: 0 auto; text-wrap: balance; }
+/* Japanese wraps at phrase boundaries (auto-phrase; else keep-all = break at punctuation; an over-long run still breaks) */
+.contact-lead:lang(ja), .cf-note:lang(ja) { word-break: keep-all; overflow-wrap: break-word; }
+@supports (word-break: auto-phrase) { .contact-lead:lang(ja), .cf-note:lang(ja) { word-break: auto-phrase; } }
 .map { margin-top: 22px; }
 .map iframe { width: 100%; height: 190px; border: 0; border-radius: 10px; filter: grayscale(0.4) contrast(1.03); }
 .contact .wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
@@ -363,6 +370,12 @@ body.translit .cf-msg, body.translit .cf-copy, body.translit .contact-alt span {
   .site-header { padding: 12px 18px; }
   .logo-mark img { height: 24px; }
   .hero .wrap { gap: 16px; }
+}
+/* Phones / touch: footer links and the mail link get a tap height of at least 24px, and wrapped rows a gap */
+@media (pointer: coarse), (max-width: 640px) {
+  .footer-links { row-gap: 8px; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 30px; }
+  .contact-alt .contact-mail { display: inline-block; padding: 5px 0; }
 }
 
 /* ===== 法務ページ：1画面に自動フィット（スクロール無し） ===== */

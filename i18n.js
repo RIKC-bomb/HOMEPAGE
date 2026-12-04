@@ -1404,6 +1404,9 @@
       cr_s1:'Сътворѥно отъ', cr_made:'bomb LLC', cr_s2:'Съзьдано съ',
       cr_li1:'HTML / CSS / JavaScript', cr_li2:'Письмєна: Google Fonts (по вьсꙗко посѣщєниѥ слоучаино)', cr_li3:'Прѣбываниѥ: GitHub Pages', cr_li4:'Разборъ: Google Analytics', cr_li5:'Землꙗписаниѥ: Google Maps'}
   };
+  // Recruit page heading (rc_h1): Japanese reads 採用; every other language reuses its footer label "recruit".
+  DICT.ja.rc_h1='採用';
+  for (var dk in DICT) { if (DICT[dk].rc_h1==null) DICT[dk].rc_h1=DICT[dk].recruit; }
 
   // Hieroglyphs: Latin letters -> uniliteral signs (transliteration)
   var EGY = {a:'𓄿',b:'𓃀',c:'𓎡',d:'𓂧',e:'𓇋',f:'𓆑',g:'𓎼',h:'𓉔',i:'𓇋',j:'𓆓',k:'𓎡',l:'𓂋',m:'𓅓',n:'𓈖',o:'𓍯',p:'𓊪',q:'𓎤',r:'𓂋',s:'𓋴',t:'𓏏',u:'𓅱',v:'𓆑',w:'𓅱',x:'𓎡𓋴',y:'𓇌',z:'𓊃',' ':' ',
@@ -1537,7 +1540,9 @@
     cu:{landscape:'мѣстозьрѣниѥ',modeling:'образованиѥ',sculpting:'ваꙗниѥ',texturing:'повръхоустроѥниѥ',lighting:'освѣщєниѥ',animation:'оживлѥниѥ',rendering:'образотворѥниѥ',coding:'кодописаниѥ',scripting:'малокодиѥ',programming:'оузаконотворѥниѥ',generation:'рождєниѥ',calculation:'исчислѥниѥ',simulation:'подобиѥтворѥниѥ',speculation:'оумозрѣниѥ',visualization:'образопрѣложєниѥ',perspective:'зьрѣниѥ'}
   };
 
-  function apply(code){
+  // persist: true only for a choice the visitor made (language panel). An automatic pick is never saved,
+  // because index.html / en/index.html route by the saved value.
+  function apply(code, persist){
     var special=(code==='math'||code==='lisp'||code==='py');
     var tr=TRANSLIT[code];
     var d=special?DICT.en:(dictFor(code)||DICT.en);
@@ -1567,7 +1572,7 @@
     doc.body.classList.toggle('translit', !!tr);
     pickFont(code);
     if(tr){ doc.documentElement.style.setProperty('--script-font', tr.css); ensureScriptFont(code); }
-    try{ localStorage.setItem('lang', code); }catch(e){}
+    if(persist){ try{ localStorage.setItem('lang', code); }catch(e){} }
     var lbl=document.getElementById('langCur'); if(lbl){ lbl.textContent=(SHORT[code]||code.toUpperCase()); lbl.style.fontFamily=tr?tr.css:''; }
     // strings for scripts that write text at run time (contact.js): the same lookup, then a note that the language changed
     window.I18N={t:T, code:code};
@@ -1579,6 +1584,9 @@
 
   function detect(){
     try{ var s=localStorage.getItem('lang'); if(s&&(DICT[s]||TRANSLIT[s]||SPECIAL_NAME[s])) return s; }catch(e){}
+    // A page with a ja/en twin (it declares hreflang alternates) shows its own language unless the visitor chose
+    // one: the browser language is not used there, so a crawler (no saved choice) reads / in Japanese and /en/ in English.
+    if(document.querySelector('link[rel="alternate"][hreflang]')) return (document.documentElement.lang==='ja')?'ja':'en';
     var n=(navigator.language||'en').toLowerCase();
     for(var i=0;i<ORDER.length;i++){ var c=ORDER[i]; if(!TRANSLIT[c]&&(n===c||n.indexOf(c+'-')===0||n.split('-')[0]===c)) return c; }
     if(n.indexOf('zh')===0) return 'zh';
@@ -1598,7 +1606,7 @@
       var it=document.createElement('button'); it.type='button'; it.className='lang-item';
       it.textContent=nameOf(code); it.setAttribute('data-code',code);
       if(TRANSLIT[code]) it.style.fontFamily=TRANSLIT[code].css;
-      it.addEventListener('click',function(){ apply(this.getAttribute('data-code')); ov.style.display='none'; });
+      it.addEventListener('click',function(){ apply(this.getAttribute('data-code'), true); ov.style.display='none'; });
       box.appendChild(it);
     });
     ov.appendChild(box);
@@ -1609,6 +1617,12 @@
     document.body.appendChild(ov);
   }
 
-  function init(){ baseFont=document.documentElement.style.getPropertyValue('--font')||''; var cur=detect(); buildPanel(cur); apply(cur); }
+  // Header language links (<a data-lang hreflang>): a click is an explicit choice, saved before the page changes.
+  function wireLangLinks(){
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-lang]'),function(a){
+      a.addEventListener('click',function(){ try{ localStorage.setItem('lang', this.getAttribute('data-lang')); }catch(e){} });
+    });
+  }
+  function init(){ baseFont=document.documentElement.style.getPropertyValue('--font')||''; var cur=detect(); buildPanel(cur); apply(cur); wireLangLinks(); }
   if(document.readyState!=='loading') init(); else document.addEventListener('DOMContentLoaded',init);
 })();
