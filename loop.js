@@ -57,6 +57,7 @@
       var ids = c.querySelectorAll('[id]');
       for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
       c.setAttribute('aria-hidden', 'true');
+      c.setAttribute('inert', '');   // the copies are scenery: no Tab stop, no second contact form to type into
       frag.appendChild(c);
     });
     return frag;
@@ -124,8 +125,19 @@
   try { var _st = sessionStorage.getItem('deckPos'); if (_st !== null) pos = setW() + (parseFloat(_st) || 0) * window.innerWidth; } catch (e) {}
   target = pos; render();
 
+  // 入力欄（お問い合わせフォーム）からのイベントでは巻物を動かさない：入力・矢印キー・文字選択・欄内スクロールはその欄のもの
+  function inField(t) {
+    return !!(t && t.closest && t.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])'));
+  }
+  // 中身がはみ出してスクロールできるテキスト欄の上では、ホイールはその欄をスクロールする
+  function scrollsInside(t) {
+    var a = t && t.closest ? t.closest('textarea') : null;
+    return !!(a && a.scrollHeight > a.clientHeight + 1);
+  }
+
   // ホイール／トラックパッド（縦・横どちらも横移動に）＝速度へインパルス
   deck.addEventListener('wheel', function (e) {
+    if (scrollsInside(e.target)) return;
     var d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
     mode = 'free'; vel += d * WHEEL_GAIN; e.preventDefault(); start();
   }, { passive: false });
@@ -133,6 +145,7 @@
   // ドラッグ（マウス＋タッチ共通）＝指に追従＋離すと慣性
   deck.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse') return; // マウスは文章の選択・コピーを優先（スクロールはホイールで）
+    if (inField(e.target)) return;          // タッチ／ペンで入力欄の文字を選ぶ・欄をスクロールする
     dragging = true; mode = 'free'; lastX = e.clientX; lastDX = 0; vel = 0;
     if (raf) { cancelAnimationFrame(raf); raf = null; } running = false;
     try { deck.setPointerCapture(e.pointerId); } catch (_) {}
@@ -166,8 +179,7 @@
   // 矢印キーでもパネル送り（→/↓＝次、←/↑＝前）。最寄りパネルにスナップしてから1枚分スプリング移動。
   window.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
-    var t = e.target;
-    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)) return;
+    if (inField(e.target) || (e.target && e.target.isContentEditable)) return;
     var dir = 0;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') dir = 1;
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') dir = -1;
@@ -177,6 +189,15 @@
     mode = 'spring'; vel = 0;
     target = Math.round(pos / W) * W + dir * W;
     start();
+  });
+
+  // キーボード（Tab）でパネル内の要素にフォーカスが移ったら、そのパネルへ滑走する。
+  // ブラウザがフォーカス先を見せようとして .deck 自体をスクロールするので、それは 0 に戻す（位置は transform だけで持つ）
+  deck.addEventListener('scroll', function () { if (deck.scrollLeft || deck.scrollTop) { deck.scrollLeft = 0; deck.scrollTop = 0; } });
+  deck.addEventListener('focusin', function (e) {
+    var p = e.target && e.target.closest ? e.target.closest('.panel') : null;
+    if (!p || p.parentNode !== track) return;
+    if (Math.abs(p.offsetLeft - pos) > 1) goTo(p);
   });
 
   // 現在のパネルをタブに記憶 → リロードしても同じ位置（トップに戻らない）

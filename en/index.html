@@ -52,7 +52,7 @@
     gtag('config', 'G-VSG4890EV9');
   </script>
 
-  <link rel="stylesheet" href="../style.css?v=20261009c" />
+  <link rel="stylesheet" href="../style.css?v=20261204a" />
 
   <!-- Structured data (Organization) -->
   <script type="application/ld+json">
@@ -135,7 +135,25 @@
           <div class="wrap">
             <p class="section-eyebrow" data-i18n="contact">Contact</p>
             <p class="contact-lead">We like to imagine things, and to make them.<br />If anything catches your interest, feel free to email us.</p>
-            <a class="contact-mail" data-mail aria-label="email"></a>
+            <!-- Contact form: sends to key.bomb.co.jp/v1/contact (contact.js) -->
+            <form class="contact-form" id="contact-form" novalidate>
+              <div class="cf-field">
+                <label for="cf-email" data-i18n="ct_email">Email</label>
+                <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" dir="ltr" maxlength="254" required aria-describedby="cf-email-err" />
+                <p class="cf-err" id="cf-email-err" hidden></p>
+              </div>
+              <div class="cf-field">
+                <label for="cf-message" data-i18n="ct_message">Message</label>
+                <textarea id="cf-message" name="message" rows="5" maxlength="4000" dir="auto" required aria-describedby="cf-message-err"></textarea>
+                <p class="cf-err" id="cf-message-err" hidden></p>
+              </div>
+              <div class="cf-actions">
+                <button type="submit" class="cf-send" id="cf-send" aria-describedby="cf-note" data-i18n="ct_send">Send</button>
+                <p class="cf-note" id="cf-note" data-i18n="ct_note">You will get a confirmation email at this address.</p>
+              </div>
+              <div class="cf-status" id="cf-status" role="status" aria-live="polite"></div>
+            </form>
+            <p class="contact-alt"><span data-i18n="ct_alt">Or email us:</span> <a class="contact-mail" data-mail></a></p>
           </div>
         </section>
 
@@ -153,7 +171,8 @@
       });
     });
   </script>
-  <script src="../loop.js?v=20261009c"></script>
-  <script src="../i18n.js?v=20261009c"></script>
+  <script src="../loop.js?v=20261204a"></script>
+  <script src="../contact.js?v=20261204a"></script>
+  <script src="../i18n.js?v=20261204a"></script>
 </body>
 </html>
