@@ -209,7 +209,7 @@
       lg_s2:'2. Limitation de responsabilité', lg_b2:'Nous déclinons toute responsabilité pour les dommages résultant de l’usage ou de l’impossibilité d’usage de ce site. Son contenu peut être modifié, suspendu ou interrompu sans préavis.',
       lg_s3:'3. Liens externes', lg_b3:'Nous ne sommes pas responsables des sites autres que le nôtre, ni des informations qui en proviennent, même lorsque des liens vers ou depuis ce site sont fournis.',
       lg_s4:'4. Droits d’auteur', lg_b4:'Les droits d’auteur des textes, images et logos de ce site appartiennent à bomb LLC ou à leurs titulaires légitimes. Toute reproduction, rediffusion ou modification non autorisée est interdite.',
-      lg_s5:'5. Contact', lg_b5:'Pour toute question sur ces mentions, écrivez à <a href="mailto:contact@bomb.co.jp">contact@bomb.co.jp</a>.',
+      lg_s5:'5. Contact', lg_b5:'Pour toute question sur cet avertissement, écrivez à <a href="mailto:contact@bomb.co.jp">contact@bomb.co.jp</a>.',
       cr_h1:'Crédits', cr_lead:'Notes sur la production et les technologies de ce site.',
       cr_s1:'Produit par', cr_made:'bomb LLC', cr_s2:'Conçu avec',
       cr_li1:'HTML / CSS / JavaScript', cr_li2:'Polices : Google Fonts (aléatoires à chaque visite)', cr_li3:'Hébergement : GitHub Pages', cr_li4:'Analyse : Google Analytics', cr_li5:'Carte : Google Maps',
