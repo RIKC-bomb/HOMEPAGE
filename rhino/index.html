@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rhino のプラグイン（Lepus）| 合同会社bomb</title>
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="Rhino（Rhinoceros）のプラグインについて。合同会社bomb（東京・南青山）は Rhino のプラグインを開発しています。Lepus は Rhino の Package Manager で公開しています。" />
+  <meta name="theme-color" content="#1a499e" />
+  <link rel="canonical" href="https://bomb.co.jp/rhino/" />
+  <link rel="alternate" hreflang="ja" href="https://bomb.co.jp/rhino/" />
+  <link rel="alternate" hreflang="en" href="https://bomb.co.jp/en/rhino/" />
+  <link rel="alternate" hreflang="x-default" href="https://bomb.co.jp/rhino/" />
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png?v=3" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+  <meta property="og:title" content="Rhino のプラグイン（Lepus）| 合同会社bomb" />
+  <meta property="og:description" content="Rhino（Rhinoceros）のプラグインについて。合同会社bomb（東京・南青山）は Rhino のプラグインを開発しています。Lepus は Rhino の Package Manager で公開しています。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="bomb" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://bomb.co.jp/rhino/" />
+  <meta property="og:image" content="https://bomb.co.jp/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="bomb — landscape: modeling / simulation / perspective" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Rhino のプラグイン（Lepus）| 合同会社bomb" />
+  <meta name="twitter:description" content="Rhino（Rhinoceros）のプラグインについて。合同会社bomb（東京・南青山）は Rhino のプラグインを開発しています。Lepus は Rhino の Package Manager で公開しています。" />
+  <meta name="twitter:image" content="https://bomb.co.jp/og.png" />
+  <!-- Language routing: only a language the visitor chose (saved) moves them; never the browser language, so crawlers stay here -->
+  <script>
+    (function () {
+      try { if (localStorage.getItem('lang') === 'en') { location.replace('/en/rhino/'); } } catch (e) {}
+    })();
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSG4890EV9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VSG4890EV9');
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261204c" />
+
+  <!-- Structured data (WebPage + BreadcrumbList + FAQPage; the FAQ text is the same as on the page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bomb.co.jp/#organization",
+        "name": "合同会社bomb",
+        "alternateName": "bomb LLC",
+        "url": "https://bomb.co.jp/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://bomb.co.jp/rhino/#webpage",
+        "url": "https://bomb.co.jp/rhino/",
+        "name": "Rhino のプラグイン（Lepus）| 合同会社bomb",
+        "description": "Rhino（Rhinoceros）のプラグインについて。合同会社bomb（東京・南青山）は Rhino のプラグインを開発しています。Lepus は Rhino の Package Manager で公開しています。",
+        "inLanguage": "ja",
+        "isPartOf": {
+          "@id": "https://bomb.co.jp/#website"
+        },
+        "about": {
+          "@id": "https://bomb.co.jp/#organization"
+        },
+        "publisher": {
+          "@id": "https://bomb.co.jp/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://bomb.co.jp/rhino/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://bomb.co.jp/rhino/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "bomb",
+            "item": "https://bomb.co.jp/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Rhino のプラグイン",
+            "item": "https://bomb.co.jp/rhino/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://bomb.co.jp/rhino/#faq",
+        "inLanguage": "ja",
+        "isPartOf": {
+          "@id": "https://bomb.co.jp/rhino/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "bomb の Rhino プラグインは、どこで手に入りますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lepus は Rhino の Package Manager で公開しています。「Lepus」で検索してください。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Lepus は何をするプラグインですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "指定した場所と日時の太陽・月・惑星・星を、Rhino のモデルの上に表示します。Rhino の太陽が連動するので、モデルの光と影が空と一致します。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ほかのプラグインはありますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ほかのプラグインも開発しています。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="topic-page" data-home="/">
+  <header class="site-header">
+    <a href="/" class="logo">bomb</a>
+    <nav class="nav"><span class="lang-alt"><a href="/rhino/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a><span class="lang-sep" aria-hidden="true">/</span><a href="/en/rhino/" hreflang="en" lang="en" data-lang="en">English</a></span></nav>
+  </header>
+
+  <main class="legal topic">
+    <nav class="crumbs" aria-label="パンくずリスト"><a href="/">bomb</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Rhino のプラグイン</span></nav>
+    <h1>Rhino のプラグイン</h1>
+    <p class="topic-lead">Rhino のプラグインは、3Dモデリングソフト Rhinoceros（Rhino）に機能を加えるソフトウェアです。bomb（合同会社bomb）は Rhino のプラグインを開発していて、そのひとつ Lepus を Rhino の Package Manager で公開しています。</p>
+
+    <h2>Lepus</h2>
+    <p>Lepus は、指定した場所と日時の空（太陽・月・惑星・星）を、Rhino のモデルの上に表示するプラグインです。Rhino の太陽が連動するので、モデルの光と影が空と一致します。Rhino 8 for Windows で動きます。</p>
+    <h2>入手のしかた</h2>
+    <p>Rhino 8 でコマンド PackageManager を実行し、「Lepus」で検索してインストールします。</p>
+    <h2>開発中のもの</h2>
+    <p>ほかのプラグインも開発しています。</p>
+
+    <section class="topic-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">よくある質問</h2>
+      <dl>
+      <dt>bomb の Rhino プラグインは、どこで手に入りますか？</dt>
+      <dd>Lepus は Rhino の Package Manager で公開しています。「Lepus」で検索してください。</dd>
+      <dt>Lepus は何をするプラグインですか？</dt>
+      <dd>指定した場所と日時の太陽・月・惑星・星を、Rhino のモデルの上に表示します。Rhino の太陽が連動するので、モデルの光と影が空と一致します。</dd>
+      <dt>ほかのプラグインはありますか？</dt>
+      <dd>ほかのプラグインも開発しています。</dd>
+      </dl>
+    </section>
+
+    <nav class="topic-links" aria-labelledby="rel-h">
+      <h2 id="rel-h">関連するページ</h2>
+      <ul>
+        <li><a href="/modeling/">地形・景観の3Dモデリング</a></li>
+        <li><a href="/simulation/">景観・環境シミュレーション</a></li>
+        <li><a href="/perspective/">ランドスケープのパース</a></li>
+      </ul>
+    </nav>
+
+    <p class="topic-close">気になることがあれば、<a href="/#contact">お問い合わせ</a>からどうぞ。</p>
+  </main>
+
+  <!-- Header language links: a click is an explicit choice, saved before the page changes (as wireLangLinks in i18n.js) -->
+  <script>
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-lang]'), function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('lang', this.getAttribute('data-lang')); } catch (e) {} });
+    });
+  </script>
+  <script src="/back.js"></script>
+</body>
+</html>

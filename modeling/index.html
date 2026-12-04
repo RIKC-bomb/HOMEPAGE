@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>地形・景観の3Dモデリング（Rhinoceros・Python）| 合同会社bomb</title>
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="地形・景観の3Dモデリングについて。合同会社bomb（東京・南青山）は、地形・植栽・外構・構造物を Rhinoceros で3Dモデリングし、Python のスクリプトで処理や生成をしています。" />
+  <meta name="theme-color" content="#1a499e" />
+  <link rel="canonical" href="https://bomb.co.jp/modeling/" />
+  <link rel="alternate" hreflang="ja" href="https://bomb.co.jp/modeling/" />
+  <link rel="alternate" hreflang="en" href="https://bomb.co.jp/en/modeling/" />
+  <link rel="alternate" hreflang="x-default" href="https://bomb.co.jp/modeling/" />
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png?v=3" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+  <meta property="og:title" content="地形・景観の3Dモデリング（Rhinoceros・Python）| 合同会社bomb" />
+  <meta property="og:description" content="地形・景観の3Dモデリングについて。合同会社bomb（東京・南青山）は、地形・植栽・外構・構造物を Rhinoceros で3Dモデリングし、Python のスクリプトで処理や生成をしています。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="bomb" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://bomb.co.jp/modeling/" />
+  <meta property="og:image" content="https://bomb.co.jp/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="bomb — landscape: modeling / simulation / perspective" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="地形・景観の3Dモデリング（Rhinoceros・Python）| 合同会社bomb" />
+  <meta name="twitter:description" content="地形・景観の3Dモデリングについて。合同会社bomb（東京・南青山）は、地形・植栽・外構・構造物を Rhinoceros で3Dモデリングし、Python のスクリプトで処理や生成をしています。" />
+  <meta name="twitter:image" content="https://bomb.co.jp/og.png" />
+  <!-- Language routing: only a language the visitor chose (saved) moves them; never the browser language, so crawlers stay here -->
+  <script>
+    (function () {
+      try { if (localStorage.getItem('lang') === 'en') { location.replace('/en/modeling/'); } } catch (e) {}
+    })();
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSG4890EV9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VSG4890EV9');
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261204c" />
+
+  <!-- Structured data (WebPage + BreadcrumbList + FAQPage; the FAQ text is the same as on the page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bomb.co.jp/#organization",
+        "name": "合同会社bomb",
+        "alternateName": "bomb LLC",
+        "url": "https://bomb.co.jp/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://bomb.co.jp/modeling/#webpage",
+        "url": "https://bomb.co.jp/modeling/",
+        "name": "地形・景観の3Dモデリング（Rhinoceros・Python）| 合同会社bomb",
+        "description": "地形・景観の3Dモデリングについて。合同会社bomb（東京・南青山）は、地形・植栽・外構・構造物を Rhinoceros で3Dモデリングし、Python のスクリプトで処理や生成をしています。",
+        "inLanguage": "ja",
+        "isPartOf": {
+          "@id": "https://bomb.co.jp/#website"
+        },
+        "about": {
+          "@id": "https://bomb.co.jp/#organization"
+        },
+        "publisher": {
+          "@id": "https://bomb.co.jp/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://bomb.co.jp/modeling/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://bomb.co.jp/modeling/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "bomb",
+            "item": "https://bomb.co.jp/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "地形・景観の3Dモデリング",
+            "item": "https://bomb.co.jp/modeling/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://bomb.co.jp/modeling/#faq",
+        "inLanguage": "ja",
+        "isPartOf": {
+          "@id": "https://bomb.co.jp/modeling/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "地形・景観の3Dモデリングには、何を使っていますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rhinoceros です。NURBS とメッシュでモデリングし、処理や生成には Python のスクリプトを使います。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "どんなものをモデリングしますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "地形、植栽、外構、構造物です。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "3Dモデルは何に使いますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "日照・見え方・水の流れのシミュレーションと、ランドスケープのパースに使います。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="topic-page" data-home="/">
+  <header class="site-header">
+    <a href="/" class="logo">bomb</a>
+    <nav class="nav"><span class="lang-alt"><a href="/modeling/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a><span class="lang-sep" aria-hidden="true">/</span><a href="/en/modeling/" hreflang="en" lang="en" data-lang="en">English</a></span></nav>
+  </header>
+
+  <main class="legal topic">
+    <nav class="crumbs" aria-label="パンくずリスト"><a href="/">bomb</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">地形・景観の3Dモデリング</span></nav>
+    <h1>地形・景観の3Dモデリング</h1>
+    <p class="topic-lead">地形・景観の3Dモデリングは、土地の起伏や植栽、外構、構造物を、コンピューターの中に立体として組み立てる作業です。bomb（合同会社bomb）は、それらを Rhinoceros で3Dモデリングし、Python のスクリプトで処理や生成をしています。</p>
+
+    <h2>3Dモデルに入るもの</h2>
+    <p>ランドスケープの3Dモデルには、地形、植栽、外構（建物の外まわり）、構造物が入ります。bomb では、このモデルが、日照・見え方・水の流れの<a href="/simulation/">シミュレーション</a>と、<a href="/perspective/">ランドスケープのパース</a>の出発点になります。</p>
+    <h2>bomb のつくり方</h2>
+    <p>形は Rhinoceros でつくります。数式で表すなめらかな曲面（NURBS）と、小さな面の集まり（メッシュ）の両方を使います。同じ処理のくり返しや、決めた規則から形を生み出す作業（プロシージャル生成）は、Python のスクリプトで行います。</p>
+    <h2>使う道具</h2>
+    <ul>
+      <li>Rhinoceros（Rhino）：NURBS とメッシュによる3Dモデリング</li>
+      <li>Python：スクリプトによるモデルの処理と、プロシージャル生成</li>
+    </ul>
+
+    <section class="topic-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">よくある質問</h2>
+      <dl>
+      <dt>地形・景観の3Dモデリングには、何を使っていますか？</dt>
+      <dd>Rhinoceros です。NURBS とメッシュでモデリングし、処理や生成には Python のスクリプトを使います。</dd>
+      <dt>どんなものをモデリングしますか？</dt>
+      <dd>地形、植栽、外構、構造物です。</dd>
+      <dt>3Dモデルは何に使いますか？</dt>
+      <dd>日照・見え方・水の流れのシミュレーションと、ランドスケープのパースに使います。</dd>
+      </dl>
+    </section>
+
+    <nav class="topic-links" aria-labelledby="rel-h">
+      <h2 id="rel-h">関連するページ</h2>
+      <ul>
+        <li><a href="/simulation/">景観・環境シミュレーション</a></li>
+        <li><a href="/perspective/">ランドスケープのパース</a></li>
+        <li><a href="/rhino/">Rhino のプラグイン</a></li>
+      </ul>
+    </nav>
+
+    <p class="topic-close">気になることがあれば、<a href="/#contact">お問い合わせ</a>からどうぞ。</p>
+  </main>
+
+  <!-- Header language links: a click is an explicit choice, saved before the page changes (as wireLangLinks in i18n.js) -->
+  <script>
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-lang]'), function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('lang', this.getAttribute('data-lang')); } catch (e) {} });
+    });
+  </script>
+  <script src="/back.js"></script>
+</body>
+</html>

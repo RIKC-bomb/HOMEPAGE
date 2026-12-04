@@ -13,8 +13,8 @@
     perspective:{k:'パースペクティブ', w:['projection','viewpoint','framing','perception','visualization']}
   };
 
-  // --- 単語パネルを生成し、ヒーローの直後に挿入 ---
-  var hero = deck.querySelector('.panel.hero') || deck.children[0];
+  // --- 単語パネルを生成し、ヒーロー（と About パネル）の直後に挿入 ---
+  var hero = deck.querySelector('#about') || deck.querySelector('.panel.hero') || deck.children[0];
   var after = hero.nextSibling;
   WORDS.forEach(function (w) {
     var d = DATA[w]; if (!d) return;
@@ -123,7 +123,16 @@
 
   pos = setW();
   try { var _st = sessionStorage.getItem('deckPos'); if (_st !== null) pos = setW() + (parseFloat(_st) || 0) * window.innerWidth; } catch (e) {}
+  // A link from another page to a panel (/#contact from the topic pages) opens the deck at that panel
+  try { var _h = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+        var _hp = _h && _h.closest ? _h.closest('.panel') : null;
+        if (_hp && _hp.parentNode === track) pos = _hp.offsetLeft; } catch (e) {}
   target = pos; render();
+  window.addEventListener('hashchange', function () {
+    var t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    var tp = t && t.closest ? t.closest('.panel') : null;
+    if (tp && tp.parentNode === track) goTo(tp);
+  });
 
   // 入力欄（お問い合わせフォーム）からのイベントでは巻物を動かさない：入力・矢印キー・文字選択・欄内スクロールはその欄のもの
   function inField(t) {

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Landscape and environmental simulation: sunlight, views, water flow | bomb LLC</title>
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="About landscape and environmental simulation. bomb LLC, a landscape studio in Minami-Aoyama, Tokyo, computes sunlight and shade, views and water flow on Rhinoceros 3D models with Python." />
+  <meta name="theme-color" content="#1a499e" />
+  <link rel="canonical" href="https://bomb.co.jp/en/simulation/" />
+  <link rel="alternate" hreflang="ja" href="https://bomb.co.jp/simulation/" />
+  <link rel="alternate" hreflang="en" href="https://bomb.co.jp/en/simulation/" />
+  <link rel="alternate" hreflang="x-default" href="https://bomb.co.jp/simulation/" />
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png?v=3" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+  <meta property="og:title" content="Landscape and environmental simulation: sunlight, views, water flow | bomb LLC" />
+  <meta property="og:description" content="About landscape and environmental simulation. bomb LLC, a landscape studio in Minami-Aoyama, Tokyo, computes sunlight and shade, views and water flow on Rhinoceros 3D models with Python." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="bomb" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="ja_JP" />
+  <meta property="og:url" content="https://bomb.co.jp/en/simulation/" />
+  <meta property="og:image" content="https://bomb.co.jp/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="bomb — landscape: modeling / simulation / perspective" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Landscape and environmental simulation: sunlight, views, water flow | bomb LLC" />
+  <meta name="twitter:description" content="About landscape and environmental simulation. bomb LLC, a landscape studio in Minami-Aoyama, Tokyo, computes sunlight and shade, views and water flow on Rhinoceros 3D models with Python." />
+  <meta name="twitter:image" content="https://bomb.co.jp/og.png" />
+  <!-- Language routing: only a language the visitor chose (saved) moves them; never the browser language, so crawlers stay here -->
+  <script>
+    (function () {
+      try { if (localStorage.getItem('lang') === 'ja') { location.replace('/simulation/'); } } catch (e) {}
+    })();
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSG4890EV9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VSG4890EV9');
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261204c" />
+
+  <!-- Structured data (WebPage + BreadcrumbList + FAQPage; the FAQ text is the same as on the page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bomb.co.jp/#organization",
+        "name": "bomb LLC",
+        "alternateName": "合同会社bomb",
+        "url": "https://bomb.co.jp/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://bomb.co.jp/en/simulation/#webpage",
+        "url": "https://bomb.co.jp/en/simulation/",
+        "name": "Landscape and environmental simulation: sunlight, views, water flow | bomb LLC",
+        "description": "About landscape and environmental simulation. bomb LLC, a landscape studio in Minami-Aoyama, Tokyo, computes sunlight and shade, views and water flow on Rhinoceros 3D models with Python.",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://bomb.co.jp/en/#website"
+        },
+        "about": {
+          "@id": "https://bomb.co.jp/#organization"
+        },
+        "publisher": {
+          "@id": "https://bomb.co.jp/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://bomb.co.jp/en/simulation/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://bomb.co.jp/en/simulation/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "bomb",
+            "item": "https://bomb.co.jp/en/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Landscape and environmental simulation",
+            "item": "https://bomb.co.jp/en/simulation/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://bomb.co.jp/en/simulation/#faq",
+        "inLanguage": "en",
+        "isPartOf": {
+          "@id": "https://bomb.co.jp/en/simulation/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does bomb compute in landscape and environmental simulation?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Three things: sunlight (where light and shade fall), views (what can be seen from where) and water flow."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is used for the calculations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Python, on a 3D model in Rhinoceros."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What model are the calculations based on?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A 3D model of the terrain, planting, exterior works and structures, built in Rhinoceros."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="topic-page" data-home="/en/">
+  <header class="site-header">
+    <a href="/en/" class="logo">bomb</a>
+    <nav class="nav"><span class="lang-alt"><a href="/simulation/" hreflang="ja" lang="ja" data-lang="ja">日本語</a><span class="lang-sep" aria-hidden="true">/</span><a href="/en/simulation/" hreflang="en" lang="en" data-lang="en" aria-current="page">English</a></span></nav>
+  </header>
+
+  <main class="legal topic">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/en/">bomb</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">Landscape and environmental simulation</span></nav>
+    <h1>Landscape and environmental simulation</h1>
+    <p class="topic-lead">Landscape and environmental simulation checks by calculation how light, sight lines and water behave in a place. bomb (bomb LLC) computes sunlight, views and water flow on Rhinoceros 3D models with Python.</p>
+
+    <h2>What is computed</h2>
+    <ul>
+      <li>Sunlight: where the sun falls, and where the shade falls</li>
+      <li>Views: what can be seen from a place, and what is hidden</li>
+      <li>Water flow: where water runs over the terrain, and where it collects</li>
+    </ul>
+    <h2>How bomb computes</h2>
+    <p>The calculations run on the Rhino model built in <a href="/en/modeling/">3D modeling</a>, with its terrain, planting, exterior works and structures, and are written as Python scripts. The <a href="/en/perspective/">landscape perspectives</a> are drawn from the same Rhino model.</p>
+    <h2>Tools</h2>
+    <ul>
+      <li>Rhinoceros (Rhino): the 3D model the calculations run on</li>
+      <li>Python: the calculations of sunlight, views and water flow</li>
+    </ul>
+
+    <section class="topic-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">Questions</h2>
+      <dl>
+      <dt>What does bomb compute in landscape and environmental simulation?</dt>
+      <dd>Three things: sunlight (where light and shade fall), views (what can be seen from where) and water flow.</dd>
+      <dt>What is used for the calculations?</dt>
+      <dd>Python, on a 3D model in Rhinoceros.</dd>
+      <dt>What model are the calculations based on?</dt>
+      <dd>A 3D model of the terrain, planting, exterior works and structures, built in Rhinoceros.</dd>
+      </dl>
+    </section>
+
+    <nav class="topic-links" aria-labelledby="rel-h">
+      <h2 id="rel-h">Related pages</h2>
+      <ul>
+        <li><a href="/en/modeling/">Terrain and landscape 3D modeling</a></li>
+        <li><a href="/en/perspective/">Landscape perspectives</a></li>
+        <li><a href="/en/rhino/">Rhino plug-ins</a></li>
+      </ul>
+    </nav>
+
+    <p class="topic-close">If anything catches your interest, feel free to write to us through the <a href="/en/#contact">contact form</a>.</p>
+  </main>
+
+  <!-- Header language links: a click is an explicit choice, saved before the page changes (as wireLangLinks in i18n.js) -->
+  <script>
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-lang]'), function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('lang', this.getAttribute('data-lang')); } catch (e) {} });
+    });
+  </script>
+  <script src="/back.js"></script>
+</body>
+</html>

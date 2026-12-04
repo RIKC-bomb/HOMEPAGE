@@ -10,6 +10,8 @@
       works:'works', coming:'coming soon',
       lead1:'We like to imagine things, and to make them.', lead2:'If anything catches your interest, feel free to email us.',
       ct_email:'Email', ct_message:'Message', ct_send:'Send', ct_sending:'Sending…', ct_note:'You will get a confirmation email at this address.', ct_sent:'Sent. A confirmation is on its way to {email}. If it does not arrive in a few minutes, please check the address.', ct_bad_email:'Please check the email address.', ct_bad_message:'Please write a message (up to 4000 characters).', ct_fail:'It could not be sent. Your text is still here; please email it to:', ct_copy:'Copy', ct_copied:'Copied', ct_alt:'Or email us:',
+      ab_h:'About bomb', ab_p:'bomb (bomb LLC) is a studio specialized in landscape, in Minami-Aoyama, Tokyo, founded in 2026. We model terrain, planting, exterior works and structures in 3D with Rhinoceros, compute sunlight, views and water flow on that model with Python, and render landscape perspectives with V-Ray and Enscape. We also develop plug-ins for Rhino; Lepus is published in Rhino’s Package Manager.',
+      ab_l1:'Terrain and landscape 3D modeling', ab_l2:'Landscape and environmental simulation', ab_l3:'Landscape perspectives', ab_l4:'Rhino plug-ins',
       th_name:'Name', th_corpno:'Corporate Number', th_founder:'Founder', th_founded:'Founded', th_address:'Address', th_contact:'Contact',
       co_name:'bomb LLC (合同会社bomb)', co_founder:'riku sato (佐藤陸)', co_address:'<a href="https://www.google.com/maps/search/?api=1&query=4-17-33%20Minami-Aoyama%2C%20Minato-ku%2C%20Tokyo" target="_blank" rel="noopener">4-17-33 Minami-Aoyama, Minato-ku, Tokyo 107-0062, Japan</a>（<a href="https://maps.gsi.go.jp/#16/35.6641775/139.7182328/&base=pale&ls=pale&disp=1" target="_blank" rel="noopener">35°39\'51.0"N 139°43\'05.6"E</a>）',
       w_examples:'Examples', w_back:'← back',
@@ -53,6 +55,8 @@
       works:'作例', coming:'準備中',
       lead1:'何かを想像したり、それを作ったりすることが好きです。', lead2:'気になることがあれば、自由にメールしてください。',
       ct_email:'メールアドレス', ct_message:'メッセージ', ct_send:'送る', ct_sending:'送っています…', ct_note:'送ると、このアドレスに確認のメールが届きます。', ct_sent:'送りました。確認のメールを {email} にお送りしました。数分たっても届かないときは、アドレスをお確かめください。', ct_bad_email:'メールアドレスを確かめてください。', ct_bad_message:'メッセージを書いてください（4000字まで）。', ct_fail:'送れませんでした。書いた文はそのまま残っています。お手数ですが、こちらへメールでお送りください：', ct_copy:'コピー', ct_copied:'コピーしました', ct_alt:'メールでも受け付けています：',
+      ab_h:'bomb について', ab_p:'bomb（合同会社bomb）は、東京・南青山にあるランドスケープ専門のスタジオです。2026年に設立しました。地形・植栽・外構・構造物を Rhinoceros で3Dモデリングし、そのモデルの上で日照・見え方・水の流れを Python で計算して、V-Ray と Enscape でランドスケープのパースを描きます。Rhino のプラグインも開発していて、Lepus を Rhino の Package Manager で公開しています。',
+      ab_l1:'地形・景観の3Dモデリング', ab_l2:'景観・環境シミュレーション', ab_l3:'ランドスケープのパース', ab_l4:'Rhino のプラグイン',
       th_name:'商号', th_corpno:'法人番号', th_founder:'代表社員', th_founded:'設立', th_address:'所在地', th_contact:'連絡先',
       co_name:'合同会社bomb (bomb LLC)', co_founder:'佐藤陸 (riku sato)', co_address:'107-0062 東京都<a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%8D%97%E9%9D%92%E5%B1%B14-17-33" target="_blank" rel="noopener">港区南青山4-17-33</a>（<a href="https://maps.gsi.go.jp/#16/35.6641775/139.7182328/&base=pale&ls=pale&disp=1" target="_blank" rel="noopener">35°39\'51.0"N 139°43\'05.6"E</a>）',
       w_examples:'実例', w_back:'← 戻る',
@@ -1584,13 +1588,15 @@
 
   function detect(){
     try{ var s=localStorage.getItem('lang'); if(s&&(DICT[s]||TRANSLIT[s]||SPECIAL_NAME[s])) return s; }catch(e){}
-    // A page with a ja/en twin (it declares hreflang alternates) shows its own language unless the visitor chose
-    // one: the browser language is not used there, so a crawler (no saved choice) reads / in Japanese and /en/ in English.
-    if(document.querySelector('link[rel="alternate"][hreflang]')) return (document.documentElement.lang==='ja')?'ja':'en';
-    var n=(navigator.language||'en').toLowerCase();
-    for(var i=0;i<ORDER.length;i++){ var c=ORDER[i]; if(!TRANSLIT[c]&&(n===c||n.indexOf(c+'-')===0||n.split('-')[0]===c)) return c; }
-    if(n.indexOf('zh')===0) return 'zh';
-    return (document.documentElement.lang==='ja')?'ja':'en';
+    var own=(document.documentElement.lang==='ja')?'ja':'en';
+    var n=(navigator.language||'en').toLowerCase(), b=null;
+    for(var i=0;i<ORDER.length;i++){ var c=ORDER[i]; if(!TRANSLIT[c]&&(n===c||n.indexOf(c+'-')===0||n.split('-')[0]===c)){ b=c; break; } }
+    if(!b&&n.indexOf('zh')===0) b='zh';
+    // A page with a ja/en twin (it declares hreflang alternates) never switches between Japanese and English by the
+    // browser: a ja or en browser, and a crawler (no saved choice), reads / in Japanese and /en/ in English.
+    // A browser in another language (fr, zh, ...) gets the page translated in place; init() does not save that pick.
+    if(document.querySelector('link[rel="alternate"][hreflang]')) return (b&&b!=='ja'&&b!=='en')?b:own;
+    return b||own;
   }
 
   // Language panel

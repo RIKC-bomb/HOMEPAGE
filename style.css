@@ -146,7 +146,8 @@ body.translit .hero-domain, body.translit .hero-row a,
 body.translit .word-title, body.translit .word-reading, body.translit .word-desc, body.translit .word-list li,
 body.translit .legal h1, body.translit .legal h2, body.translit .legal p, body.translit .legal li,
 body.translit .cf-field label, body.translit .cf-err, body.translit .cf-send, body.translit .cf-note,
-body.translit .cf-msg, body.translit .cf-copy, body.translit .contact-alt span {
+body.translit .cf-msg, body.translit .cf-copy, body.translit .contact-alt span,
+body.translit .about-title, body.translit .about-text, body.translit .about-links a {
   font-family: var(--script-font), "Noto Sans Egyptian Hieroglyphs", serif; font-weight: 400; font-synthesis: none; }
 .lang-search { display: block; margin: 0 auto 12px; padding: 8px 14px; width: min(70vw, 260px); border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.95rem; color: var(--ink); text-align: center; outline: none; }
 .lang-search:focus { border-color: var(--accent); }
@@ -332,6 +333,11 @@ body.translit .cf-msg, body.translit .cf-copy, body.translit .contact-alt span {
 .footer-links { display: flex; justify-content: center; align-items: center; gap: 0; flex-wrap: wrap; margin-bottom: 16px; }
 .footer-links a { color: var(--muted); font-size: 0.85rem; transition: color 0.2s; padding: 0 14px; }
 .footer-links a + a { border-inline-start: 1px solid var(--line); } /* Privacy Policy等の間の区切り */
+/* Mini footer (rows start at the left): every link carries the separator 1px outside its start edge and the list
+   clips that edge, so a row never starts with a separator, also after the links wrap on a phone */
+.mini-footer .footer-links { clip-path: inset(-1em -1em -1em 0); }
+html[dir="rtl"] .mini-footer .footer-links { clip-path: inset(-1em 0 -1em -1em); }
+.mini-footer .footer-links a { border-inline-start: 1px solid var(--line); margin-inline-start: -1px; }
 .footer-links a:hover { color: var(--ink); }
 .lang-switch { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
 .lang-switch .lang-active { color: var(--ink); font-weight: 700; }
@@ -349,6 +355,37 @@ body.translit .cf-msg, body.translit .cf-copy, body.translit .contact-alt span {
 .legal-lead { color: var(--muted) !important; margin-bottom: 8px; }
 .legal-date { color: var(--muted) !important; margin-top: 40px; font-size: 0.9rem !important; }
 .back-link { display: inline-block; margin-top: 28px; text-decoration: none !important; font-weight: 700; }
+
+/* ===== About panel (homepage, right after the hero) ===== */
+.about .wrap { max-width: 40rem; }
+.about-title { font-size: clamp(1.4rem, 3.2vw, 2rem); font-weight: 900; line-height: 1.35; margin-bottom: 16px; }
+.about-text { color: #333; font-size: 1rem; line-height: 2; }
+.about-links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 22px; }
+.about-links a { color: var(--accent); font-size: 0.95rem; transition: color 0.2s; }
+.about-links a:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
+.about-links a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.about-title:lang(ja), .about-text:lang(ja) { word-break: keep-all; overflow-wrap: break-word; }
+@supports (word-break: auto-phrase) { .about-title:lang(ja), .about-text:lang(ja) { word-break: auto-phrase; } }
+
+/* ===== Topic pages (/modeling/ /simulation/ /perspective/ /rhino/ and /en/...) ===== */
+.topic .crumbs { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+.topic .crumbs a { color: var(--muted); }
+.topic .crumbs a:hover { color: var(--ink); }
+.topic .crumb-sep { margin: 0 8px; opacity: 0.5; }
+.topic h1 { margin-bottom: 18px; }
+.topic .topic-lead { color: var(--ink); font-size: 1.02rem; }
+.topic-faq dl { margin: 0; }
+.topic-faq dt { font-weight: 700; color: var(--ink); margin-top: 14px; }
+.topic-faq dd { color: #333; font-size: 0.98rem; margin: 2px 0 0; }
+.topic-links ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.topic-links li { margin: 0; }
+.topic-close { margin-top: 40px; }
+.topic a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.topic:lang(ja) h1, .topic:lang(ja) h2, .topic:lang(ja) dt { word-break: keep-all; overflow-wrap: break-word; }
+@supports (word-break: auto-phrase) { .topic:lang(ja) h1, .topic:lang(ja) h2, .topic:lang(ja) dt { word-break: auto-phrase; } }
+/* Topic pages scroll under the fixed header: give it the site's white so the text never shows through.
+   Same white and blur as the language overlay (.lang-overlay above). */
+.topic-page .site-header { background: rgba(254,254,254,0.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
 /* ===== レスポンシブ ===== */
 /* トップはロゴ無し→ナビを右寄せ。他ページはロゴがスッと現れる */
@@ -370,9 +407,12 @@ body.translit .cf-msg, body.translit .cf-copy, body.translit .contact-alt span {
   .site-header { padding: 12px 18px; }
   .logo-mark img { height: 24px; }
   .hero .wrap { gap: 16px; }
+  .about-links { flex-direction: column; gap: 6px; }
 }
 /* Phones / touch: footer links and the mail link get a tap height of at least 24px, and wrapped rows a gap */
 @media (pointer: coarse), (max-width: 640px) {
+  /* The fixed header sits over vertically scrolling panels: the site's white (same as .lang-overlay) keeps it readable */
+  .site-header { background: rgba(254,254,254,0.88); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
   .footer-links { row-gap: 8px; }
   .footer-links a { display: inline-flex; align-items: center; min-height: 30px; }
   .contact-alt .contact-mail { display: inline-block; padding: 5px 0; }

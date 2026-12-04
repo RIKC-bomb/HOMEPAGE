@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>景観・環境シミュレーション（日照・見え方・水の流れ）| 合同会社bomb</title>
+  <meta name="robots" content="index, follow" />
+  <meta name="description" content="景観・環境シミュレーションについて。合同会社bomb（東京・南青山）は、日照、見え方、水の流れを、Rhinoceros の3Dモデルの上で Python によって計算しています。" />
+  <meta name="theme-color" content="#1a499e" />
+  <link rel="canonical" href="https://bomb.co.jp/simulation/" />
+  <link rel="alternate" hreflang="ja" href="https://bomb.co.jp/simulation/" />
+  <link rel="alternate" hreflang="en" href="https://bomb.co.jp/en/simulation/" />
+  <link rel="alternate" hreflang="x-default" href="https://bomb.co.jp/simulation/" />
+  <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32.png?v=3" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+  <meta property="og:title" content="景観・環境シミュレーション（日照・見え方・水の流れ）| 合同会社bomb" />
+  <meta property="og:description" content="景観・環境シミュレーションについて。合同会社bomb（東京・南青山）は、日照、見え方、水の流れを、Rhinoceros の3Dモデルの上で Python によって計算しています。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="bomb" />
+  <meta property="og:locale" content="ja_JP" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://bomb.co.jp/simulation/" />
+  <meta property="og:image" content="https://bomb.co.jp/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="bomb — landscape: modeling / simulation / perspective" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="景観・環境シミュレーション（日照・見え方・水の流れ）| 合同会社bomb" />
+  <meta name="twitter:description" content="景観・環境シミュレーションについて。合同会社bomb（東京・南青山）は、日照、見え方、水の流れを、Rhinoceros の3Dモデルの上で Python によって計算しています。" />
+  <meta name="twitter:image" content="https://bomb.co.jp/og.png" />
+  <!-- Language routing: only a language the visitor chose (saved) moves them; never the browser language, so crawlers stay here -->
+  <script>
+    (function () {
+      try { if (localStorage.getItem('lang') === 'en') { location.replace('/en/simulation/'); } } catch (e) {}
+    })();
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-VSG4890EV9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-VSG4890EV9');
+  </script>
+  <link rel="stylesheet" href="/style.css?v=20261204c" />
+
+  <!-- Structured data (WebPage + BreadcrumbList + FAQPage; the FAQ text is the same as on the page) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://bomb.co.jp/#organization",
+        "name": "合同会社bomb",
+        "alternateName": "bomb LLC",
+        "url": "https://bomb.co.jp/"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://bomb.co.jp/simulation/#webpage",
+        "url": "https://bomb.co.jp/simulation/",
+        "name": "景観・環境シミュレーション（日照・見え方・水の流れ）| 合同会社bomb",
+        "description": "景観・環境シミュレーションについて。合同会社bomb（東京・南青山）は、日照、見え方、水の流れを、Rhinoceros の3Dモデルの上で Python によって計算しています。",
+        "inLanguage": "ja",
+        "isPartOf": {
+          "@id": "https://bomb.co.jp/#website"
+        },
+        "about": {
+          "@id": "https://bomb.co.jp/#organization"
+        },
+        "publisher": {
+          "@id": "https://bomb.co.jp/#organization"
+        },
+        "breadcrumb": {
+          "@id": "https://bomb.co.jp/simulation/#breadcrumb"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://bomb.co.jp/simulation/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "bomb",
+            "item": "https://bomb.co.jp/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "景観・環境シミュレーション",
+            "item": "https://bomb.co.jp/simulation/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://bomb.co.jp/simulation/#faq",
+        "inLanguage": "ja",
+        "isPartOf": {
+          "@id": "https://bomb.co.jp/simulation/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "景観・環境シミュレーションでは、何を計算していますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "日照（日の当たり方と影）、見え方（どこから何が見えるか）、水の流れの三つです。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "何を使って計算していますか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Rhinoceros の3Dモデルの上で、Python で計算しています。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "計算のもとになるモデルは何ですか？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "地形・植栽・外構・構造物を Rhinoceros でモデリングした3Dモデルです。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="topic-page" data-home="/">
+  <header class="site-header">
+    <a href="/" class="logo">bomb</a>
+    <nav class="nav"><span class="lang-alt"><a href="/simulation/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a><span class="lang-sep" aria-hidden="true">/</span><a href="/en/simulation/" hreflang="en" lang="en" data-lang="en">English</a></span></nav>
+  </header>
+
+  <main class="legal topic">
+    <nav class="crumbs" aria-label="パンくずリスト"><a href="/">bomb</a><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">景観・環境シミュレーション</span></nav>
+    <h1>景観・環境シミュレーション</h1>
+    <p class="topic-lead">景観・環境シミュレーションは、光や視線や水がその場所でどうふるまうかを、計算で確かめることです。bomb（合同会社bomb）は、日照、見え方、水の流れを、Rhinoceros の3Dモデルの上で Python によって計算しています。</p>
+
+    <h2>計算するもの</h2>
+    <ul>
+      <li>日照：どこに日が当たり、どこが影になるか</li>
+      <li>見え方：ある場所から何が見え、何が隠れるか</li>
+      <li>水の流れ：地形の上で水がどこへ流れ、どこに集まるか</li>
+    </ul>
+    <h2>bomb の計算のしかた</h2>
+    <p>計算の土台は、<a href="/modeling/">3Dモデリング</a>でつくった Rhino のモデルです。地形・植栽・外構・構造物がそろったモデルの上で、Python のスクリプトを書いて計算します。<a href="/perspective/">ランドスケープのパース</a>も、同じ Rhino のモデルから描きます。</p>
+    <h2>使う道具</h2>
+    <ul>
+      <li>Rhinoceros（Rhino）：計算の土台になる3Dモデル</li>
+      <li>Python：日照・見え方・水の流れの計算</li>
+    </ul>
+
+    <section class="topic-faq" aria-labelledby="faq-h">
+      <h2 id="faq-h">よくある質問</h2>
+      <dl>
+      <dt>景観・環境シミュレーションでは、何を計算していますか？</dt>
+      <dd>日照（日の当たり方と影）、見え方（どこから何が見えるか）、水の流れの三つです。</dd>
+      <dt>何を使って計算していますか？</dt>
+      <dd>Rhinoceros の3Dモデルの上で、Python で計算しています。</dd>
+      <dt>計算のもとになるモデルは何ですか？</dt>
+      <dd>地形・植栽・外構・構造物を Rhinoceros でモデリングした3Dモデルです。</dd>
+      </dl>
+    </section>
+
+    <nav class="topic-links" aria-labelledby="rel-h">
+      <h2 id="rel-h">関連するページ</h2>
+      <ul>
+        <li><a href="/modeling/">地形・景観の3Dモデリング</a></li>
+        <li><a href="/perspective/">ランドスケープのパース</a></li>
+        <li><a href="/rhino/">Rhino のプラグイン</a></li>
+      </ul>
+    </nav>
+
+    <p class="topic-close">気になることがあれば、<a href="/#contact">お問い合わせ</a>からどうぞ。</p>
+  </main>
+
+  <!-- Header language links: a click is an explicit choice, saved before the page changes (as wireLangLinks in i18n.js) -->
+  <script>
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-lang]'), function (a) {
+      a.addEventListener('click', function () { try { localStorage.setItem('lang', this.getAttribute('data-lang')); } catch (e) {} });
+    });
+  </script>
+  <script src="/back.js"></script>
+</body>
+</html>
