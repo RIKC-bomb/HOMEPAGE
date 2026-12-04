@@ -33,7 +33,7 @@
   <!-- Language routing: only a language the visitor chose (saved) moves them; never the browser language, so crawlers stay here -->
   <script>
     (function () {
-      try { if (localStorage.getItem('lang') === 'en') { location.replace('/en/simulation/'); } } catch (e) {}
+      try { if (localStorage.getItem('lang') === 'en') { location.replace('/en/simulation/' + location.search + location.hash); } } catch (e) {}
     })();
   </script>
   <!-- Google Analytics 4 -->
@@ -44,7 +44,7 @@
     gtag('js', new Date());
     gtag('config', 'G-VSG4890EV9');
   </script>
-  <link rel="stylesheet" href="/style.css?v=20261204c" />
+  <link rel="stylesheet" href="/style.css?v=20261204d" />
 
   <!-- Structured data (WebPage + BreadcrumbList + FAQPage; the FAQ text is the same as on the page) -->
   <script type="application/ld+json">
@@ -134,7 +134,7 @@
   }
   </script>
 </head>
-<body class="topic-page" data-home="/">
+<body class="topic-page">
   <header class="site-header">
     <a href="/" class="logo">bomb</a>
     <nav class="nav"><span class="lang-alt"><a href="/simulation/" hreflang="ja" lang="ja" data-lang="ja" aria-current="page">日本語</a><span class="lang-sep" aria-hidden="true">/</span><a href="/en/simulation/" hreflang="en" lang="en" data-lang="en">English</a></span></nav>
@@ -189,6 +189,5 @@
       a.addEventListener('click', function () { try { localStorage.setItem('lang', this.getAttribute('data-lang')); } catch (e) {} });
     });
   </script>
-  <script src="/back.js"></script>
 </body>
 </html>

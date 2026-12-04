@@ -145,7 +145,8 @@
       return res.json().then(function (j) { return { s: res.status, j: j || {} }; }, function () { return { s: res.status, j: {} }; });
     }).then(function (r) {
       clearTimeout(timer);
-      if (r.s === 202 || (r.s >= 200 && r.s < 300 && r.j.ok === true)) {
+      // only 202 means sent (FEEDBACK-API.md / keymail src/contact.js: a send answers 202 {ok: true}); any other status fails
+      if (r.s === 202) {
         sentTo = to;
         if (msg.value === text) msg.value = '';   // clear what was sent, never what was typed while it was sending
         finish('sent');

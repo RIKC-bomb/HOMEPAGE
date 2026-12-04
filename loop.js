@@ -49,6 +49,12 @@
   // --- 無限ループ用に前後へ複製 ---
   var originals = Array.prototype.slice.call(track.children);
   var setCount = originals.length;
+  var clones = [];
+  // keep a copy's links and controls out of the Tab order (they stay clickable)
+  function untab(c) {
+    var foc = c.querySelectorAll('a[href], button, input, textarea, select, [tabindex]');
+    for (var j = 0; j < foc.length; j++) foc[j].setAttribute('tabindex', '-1');
+  }
   function cloneSet() {
     var frag = document.createDocumentFragment();
     originals.forEach(function (p) {
@@ -57,13 +63,25 @@
       var ids = c.querySelectorAll('[id]');
       for (var i = 0; i < ids.length; i++) ids[i].removeAttribute('id');
       c.setAttribute('aria-hidden', 'true');
-      c.setAttribute('inert', '');   // the copies are scenery: no Tab stop, no second contact form to type into
+      // The copies stay clickable: when the deck rests near the loop seam, the hero on screen may be a copy, and its
+      // links must work. They are kept out of the Tab order, though (aria-hidden content must not take keyboard focus).
+      untab(c);
+      clones.push(c);
+      // Only the copy of the contact panel is fully inert: no second contact form to type into or send.
+      // Its controls are also disabled, so the copied form can never take focus or submit even where inert is unsupported.
+      if (c.querySelector('form')) {
+        c.setAttribute('inert', '');
+        var ctl = c.querySelectorAll('form input, form textarea, form select, form button');
+        for (var k = 0; k < ctl.length; k++) ctl[k].disabled = true;
+      }
       frag.appendChild(c);
     });
     return frag;
   }
   track.insertBefore(cloneSet(), originals[0]);
   track.appendChild(cloneSet());
+  // i18n.js rewrites some panel HTML (the address links in Location) on every language change: untab the copies again
+  document.addEventListener('i18n:apply', function () { try { clones.forEach(untab); } catch (e) {} });
 
   // --- 動きは physics.js の方程式から構成する ---
   var P = window.PHYSICS || {
@@ -189,6 +207,7 @@
   window.addEventListener('keydown', function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     if (inField(e.target) || (e.target && e.target.isContentEditable)) return;
+    if (e.target && e.target.closest && e.target.closest('form')) return;   // any control of the contact form (Send, Copy, …)
     var dir = 0;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') dir = 1;
     else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') dir = -1;

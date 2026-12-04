@@ -6,7 +6,7 @@ The website is in Japanese (https://bomb.co.jp/) and English (https://bomb.co.jp
 
 ## Topics
 
-- [Landscape perspectives](https://bomb.co.jp/en/perspective/): pictures of how landscapes, exterior works and parks will look when finished, made from the Rhino model and rendered with V-Ray and Enscape. Viewpoint, light and planting decide how a landscape is seen.
+- [Landscape perspectives](https://bomb.co.jp/en/perspective/): we draw landscape perspectives from Rhinoceros 3D models, rendered with V-Ray and Enscape. Viewpoint, light and planting decide how a landscape is seen.
 - [ランドスケープのパース](https://bomb.co.jp/perspective/): the same page in Japanese.
 - [Terrain and landscape 3D modeling](https://bomb.co.jp/en/modeling/): terrain, planting, exterior works and structures modeled in 3D with Rhinoceros (NURBS and meshes); processing and procedural generation with Python scripts.
 - [地形・景観の3Dモデリング](https://bomb.co.jp/modeling/): the same page in Japanese.
