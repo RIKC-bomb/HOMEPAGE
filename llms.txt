@@ -2,18 +2,14 @@
 
 > bomb (合同会社bomb, bomb LLC) is a studio specialized in landscape, in Minami-Aoyama, Minato-ku, Tokyo, Japan, founded in 2026. bomb models terrain and landscapes in 3D with Rhinoceros and Python, computes sunlight, views and water flow on those models, makes landscape perspectives rendered with V-Ray and Enscape, and develops plug-ins for Rhino.
 
-The website is in Japanese (https://bomb.co.jp/) and English (https://bomb.co.jp/en/). Each topic below has one page in each language. You are welcome to read, index and cite it; please attribute to "bomb (https://bomb.co.jp)".
+The website is in Japanese (https://bomb.co.jp/) and English (https://bomb.co.jp/en/). You are welcome to read, index and cite it; please attribute to "bomb (https://bomb.co.jp)".
 
-## Topics
+## What bomb does
 
-- [Landscape perspectives](https://bomb.co.jp/en/perspective/): we draw landscape perspectives from Rhinoceros 3D models, rendered with V-Ray and Enscape. Viewpoint, light and planting decide how a landscape is seen.
-- [ランドスケープのパース](https://bomb.co.jp/perspective/): the same page in Japanese.
-- [Terrain and landscape 3D modeling](https://bomb.co.jp/en/modeling/): terrain, planting, exterior works and structures modeled in 3D with Rhinoceros (NURBS and meshes); processing and procedural generation with Python scripts.
-- [地形・景観の3Dモデリング](https://bomb.co.jp/modeling/): the same page in Japanese.
-- [Landscape and environmental simulation](https://bomb.co.jp/en/simulation/): sunlight and shade, views and visibility, and water flow, computed on the Rhino model with Python.
-- [景観・環境シミュレーション](https://bomb.co.jp/simulation/): the same page in Japanese.
-- [Rhino plug-ins](https://bomb.co.jp/en/rhino/): bomb develops plug-ins for Rhino. Lepus is published in Rhino's Package Manager (search "Lepus"); it shows the sky for a given place and time (Sun, Moon, planets and stars) over a model in Rhino, and Rhino's Sun follows so the light and shadows on the model match the sky. More plug-ins are in development.
-- [Rhino のプラグイン](https://bomb.co.jp/rhino/): the same page in Japanese.
+- Terrain and landscape 3D modeling (地形・景観の3Dモデリング): terrain, planting, exterior works and structures modeled in 3D with Rhinoceros (NURBS and meshes); processing and procedural generation with Python scripts.
+- Landscape and environmental simulation (景観・環境シミュレーション): sunlight and shade, views and visibility, and water flow, computed on the Rhino model with Python.
+- Landscape perspectives (ランドスケープのパース): drawn from Rhinoceros 3D models, rendered with V-Ray and Enscape.
+- Rhino plug-ins (Rhino のプラグイン): bomb develops plug-ins for Rhino. Lepus is published in Rhino's Package Manager (search "Lepus"); it shows the sky for a given place and time (Sun, Moon, planets and stars) over a model in Rhino, and Rhino's Sun follows so the light and shadows on the model match the sky. More plug-ins are in development.
 
 ## Company
 
