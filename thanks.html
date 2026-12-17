@@ -1,135 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-fonts="local">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thank you | bomb</title>
-  <!-- the URL carries the Polar checkout id, which opens the buyer's key: never indexed, never sent on as a referrer.
-       no analytics on this page for the same reason (the page URL would go to Google). -->
+  <!-- Polar's success URL opens this page as thanks.html?p=<product id>.
+       The license key goes by email only (Sales/docs/LICENSE-SYSTEM.md, The path, step 2): this page shows no key,
+       no form, and makes no request to any server. No analytics, no web fonts (data-fonts="local" tells i18n.js). -->
   <meta name="robots" content="noindex, nofollow" />
   <meta name="referrer" content="no-referrer" />
   <link rel="stylesheet" href="style.css?v=20261204j" />
   <style>
-    .ty-key { display: flex; gap: 10px; align-items: stretch; margin: 8px 0 6px; }
-    .ty-key code { flex: 1; margin: 0; padding: 14px 16px; background: #f4f4f2; border-left: 3px solid #1a1a1c;
-      font-family: Consolas, Menlo, monospace; font-size: 16px; letter-spacing: .5px; word-break: break-all;
-      color: #1a1a1c; user-select: all; }
-    .ty-copy { flex: none; padding: 0 18px; border: 1px solid #1a1a1c; background: #fefefe; color: #1a1a1c;
-      font: inherit; font-size: 0.9rem; cursor: pointer; }
-    .ty-copy.done { background: #1a1a1c; color: #fefefe; }
-    .ty-warn { margin-top: 18px; padding: 14px 16px; border-left: 3px solid #b3261e; background: #fbeeee; }
-    .ty-warn p { color: #1a1a1c; }
-    .ty-warn strong { font-size: 1.05rem; }
-    .ty-sent b, .ty-warn b { font-family: Consolas, Menlo, monospace; font-weight: 700; }
-    .legal ol { padding-inline-start: 1.3em; }
     [hidden] { display: none !important; }
+    /* one centred column; the thanks block sits in the middle of the screen, the other products at the foot */
+    .ty { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; justify-items: center;
+      padding: 96px clamp(24px, 6vw, 48px) 48px; text-align: center; }
+    .ty-main { align-self: center; display: flex; flex-direction: column; align-items: center; max-width: 560px; }
+    .ty-logo { height: 48px; margin-top: 24px; display: flex; align-items: center; justify-content: center; }
+    .ty-logo img { height: 48px; width: auto; display: block; }
+    .ty-logo .ty-name { font-size: 1.5rem; font-weight: 800; letter-spacing: 0.02em; line-height: 48px; }
+    .ty-main h1 { font-size: clamp(1.5rem, 4.4vw, 2rem); font-weight: 700; line-height: 1.4; letter-spacing: 0.01em; }
+    .ty-main p { margin-top: 16px; max-width: 30em; color: var(--muted); font-size: 1rem; line-height: 1.8; }
+    /* even line lengths, and Japanese breaks between phrases, not inside a word */
+    .ty-main h1, .ty-main p { text-wrap: balance; word-break: auto-phrase; }
+    /* secondary: muted label at the names' size, logos at 28 px (about 60 % of the 48 px main logo), each with its name */
+    .ty-also { padding-top: 64px; }
+    .ty-also-label { font-size: 0.9rem; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 16px; }
+    .ty-also ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 40px; }
+    .ty-also a { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-size: 0.9rem; font-weight: 600;
+      line-height: 28px; transition: opacity 0.2s; }
+    .ty-also a:hover { opacity: 0.6; }
+    .ty-also img { height: 28px; width: auto; display: block; }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <a href="index.html" class="logo">bomb</a>
+    <a href="index.html" class="logo-mark" aria-label="bomb"><img src="LOGO.svg" alt="bomb" /></a>
     <nav class="nav"></nav>
   </header>
 
-  <main class="legal">
-    <h1 data-i18n="ty_title">Thank you</h1>
-
-    <p id="ty-wait" data-i18n="ty_wait">Preparing your key… this takes a few seconds.</p>
-
-    <section id="ty-ready" hidden>
-      <p class="legal-lead" data-i18n="ty_lead">Thank you for your purchase. Your bomb key is below.</p>
-      <h2 data-i18n="ty_key">Your bomb key</h2>
-      <div class="ty-key">
-        <code id="ty-key"></code>
-        <button type="button" class="ty-copy" id="ty-copy"><span data-i18n="ty_copy">Copy</span><span data-i18n="ty_copied" hidden>Copied</span></button>
-      </div>
-
-      <div id="ty-warn" class="ty-warn" hidden>
-        <p><strong><span data-i18n="ty_typo_a">Did you mean </span><b id="ty-guess"></b><span data-i18n="ty_typo_b">?</span></strong></p>
-        <p data-i18n-html="ty_typo_fix">The address looks mistyped, so the key mail may not arrive. Keep the key above, and write to
-          <a href="mailto:support@bomb.co.jp">support@bomb.co.jp</a> from your correct address so we can fix it.</p>
-      </div>
-
-      <p id="ty-steps-label" data-i18n="ty_steps" hidden>How to start</p>
-      <div id="ty-products"></div>
-
-      <p class="ty-sent" id="ty-sent" hidden><span data-i18n="ty_sent_a">We also sent this key to </span><b id="ty-to"></b><span data-i18n="ty_sent_b">.</span></p>
-      <p data-i18n-html="ty_wrong">Wrong address? Write to <a href="mailto:support@bomb.co.jp">support@bomb.co.jp</a> and we will move the key to the right one.</p>
+  <main class="ty">
+    <section class="ty-main">
+      <h1 data-i18n="ty_thanks">Thank you for your purchase.</h1>
+      <p data-i18n="ty_mail">We've emailed your license key from support@bomb.co.jp. If you don't see it, check your junk folder.</p>
+      <div class="ty-logo" id="ty-logo" hidden></div>
     </section>
 
-    <p id="ty-timeout" hidden data-i18n-html="ty_timeout">Your key is taking longer than usual. It also comes by email within a few minutes.
-      If it does not arrive, write to <a href="mailto:support@bomb.co.jp">support@bomb.co.jp</a>.</p>
+    <section class="ty-also" id="ty-also">
+      <p class="ty-also-label" data-i18n="ty_also">Also from bomb</p>
+      <ul>
+        <li data-p="quick"><a href="https://www.food4rhino.com/en/app/quick-everyday-small-commands" target="_blank" rel="noopener"><img src="assets/products/quick-mark.png" width="241" height="125" alt="" />Quick</a></li>
+        <li data-p="lepus"><a href="https://www.food4rhino.com/en/app/lepus-stellaview" target="_blank" rel="noopener"><img src="assets/products/lepus.png" width="254" height="192" alt="" />Lepus</a></li>
+        <li data-p="dolphin"><a href="https://www.food4rhino.com/en/app/dolphin-themes" target="_blank" rel="noopener"><img src="assets/products/dolphin.png" width="257" height="192" alt="" />Dolphin</a></li>
+      </ul>
+    </section>
   </main>
 
   <script>
-  // the key for this checkout from keymail (GET /v1/thanks), polled every 2 s for up to 60 s.
-  // server data is only ever set as textContent. every step is guarded: a failure shows the timeout text.
+  // ?p=<id> picks the logo under the thanks and drops that product from "Also from bomb".
+  // An unknown or missing id shows no logo and all three products. Any failure leaves the static page as it is.
   (function () {
-    var API = 'https://key.bomb.co.jp/v1/thanks?c=';
-    var EVERY_MS = 2000, TRIES = 30;                       // 30 x 2 s = 60 s
-    var UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-    function $(id) { return document.getElementById(id); }
-    function show(id, on) { var e = $(id); if (e) e.hidden = !on; }
-    function giveUp() { show('ty-wait', false); show('ty-timeout', true); }
+    try {
+      var NAME = { quick: 'Quick', lepus: 'Lepus', paving: 'Paving', bendery: 'Bendery', nestery: 'Nestery', joinery: 'Joinery' };
+      // official logo files (assets/products); paving, bendery, nestery and joinery have none yet: their name shows as text
+      var LOGO = { quick: ['assets/products/quick.png', 310, 192], lepus: ['assets/products/lepus.png', 254, 192] };
+      var p = '';
+      try { p = String(new URLSearchParams(location.search).get('p') || '').trim().toLowerCase(); } catch (e) { p = ''; }
+      if (!Object.prototype.hasOwnProperty.call(NAME, p)) return;
 
-    function render(o) {
-      $('ty-key').textContent = String(o.key || '');
-      var box = $('ty-products');
-      (o.products || []).forEach(function (p) {
-        var h = document.createElement('h2'); h.textContent = String(p.name || p.id || '');
-        var head = document.createElement('p'); head.setAttribute('data-i18n', 'ty_steps');
-        head.textContent = $('ty-steps-label').textContent;    // already in the page language (i18n.js)
-        var ol = document.createElement('ol');
-        (p.steps || []).forEach(function (s) { var li = document.createElement('li'); li.textContent = String(s); ol.appendChild(li); });
-        box.appendChild(h); box.appendChild(head); box.appendChild(ol);
-      });
-      if (o.to) { $('ty-to').textContent = String(o.to); show('ty-sent', true); }
-      if (o.typo) { $('ty-guess').textContent = '@' + String(o.typo); show('ty-warn', true); }
-      show('ty-wait', false); show('ty-ready', true);
-    }
-
-    function copy() {
-      var key = $('ty-key').textContent, btn = $('ty-copy');
-      function done() {
-        btn.classList.add('done'); btn.children[0].hidden = true; btn.children[1].hidden = false;
-        setTimeout(function () { btn.classList.remove('done'); btn.children[0].hidden = false; btn.children[1].hidden = true; }, 2000);
+      var slot = document.getElementById('ty-logo');
+      if (LOGO[p]) {
+        var img = document.createElement('img');
+        img.src = LOGO[p][0]; img.width = LOGO[p][1]; img.height = LOGO[p][2]; img.alt = NAME[p];
+        slot.appendChild(img);
+      } else {
+        var s = document.createElement('span'); s.className = 'ty-name'; s.textContent = NAME[p]; slot.appendChild(s);
       }
-      function fallback() {
-        try {
-          var r = document.createRange(); r.selectNodeContents($('ty-key'));
-          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
-          if (document.execCommand('copy')) done();
-        } catch (e) { /* the key stays selected for a manual copy */ }
-      }
-      try {
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(key).then(done, fallback);
-        else fallback();
-      } catch (e) { fallback(); }
-    }
+      slot.hidden = false;
 
-    function start() {
-      try {
-        $('ty-copy').addEventListener('click', copy);
-        var c = String(new URLSearchParams(location.search).get('checkout_id') || '').trim().toLowerCase();
-        if (!UUID.test(c) || !window.fetch) { giveUp(); return; }
-        var n = 0;
-        var poll = function () {
-          n++;
-          fetch(API + encodeURIComponent(c), { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' })
-            .then(function (r) { return r.ok ? r.json() : null; })
-            .then(function (o) {
-              if (o && o.state === 'ready' && o.key) { try { render(o); } catch (e) { giveUp(); } return; }
-              next();                                        // pending, not there yet (404) or a hiccup
-            }, next)
-            .catch(next);
-        };
-        var next = function () { if (n >= TRIES) giveUp(); else setTimeout(poll, EVERY_MS); };
-        poll();
-      } catch (e) { giveUp(); }
-    }
-    if (document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start);
+      var items = document.querySelectorAll('#ty-also li[data-p]'), left = 0;
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].getAttribute('data-p') === p) items[i].hidden = true; else left++;
+      }
+      if (!left) document.getElementById('ty-also').hidden = true;
+    } catch (e) { /* the static page (no logo, all products) stays */ }
   })();
   </script>
-  <script src="i18n.js?v=20261204j"></script>
+  <script src="i18n.js?v=20261218a"></script>
 </body>
 </html>
